@@ -214,13 +214,17 @@
             margin: 16px 0;
         }
 
-        /* 籤詩內文展示 */
-        .poem-box {
+		/* 籤詩內文展示 */
+		.poem-box {
             margin: 18px 0;
-            padding: 16px;
-            border: 1px dashed var(--cinnabar-red);
+            padding: 22px 16px; /* 稍微增加一點上下空間，避免內框太貼近文字 */
             background: rgba(158, 42, 43, 0.02);
-            border-radius: 6px;
+            border-radius: 0px;
+            
+            /* 👇 利用邊框與輪廓線製造「文武框 (外粗內細)」效果 */
+            border: 2px solid var(--cinnabar-red); /* 外層：3px 粗線 */
+            outline: 1px solid var(--cinnabar-red); /* 內層：1px 細線 */
+            outline-offset: -5px; /* 負數代表往內縮，製造出線條之間的空白間距 */
         }
         .poem-text {
             font-size: 24px;
