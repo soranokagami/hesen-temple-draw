@@ -551,7 +551,7 @@
 
 </div>
 
-<footer class="site-footer">
+<footer id="site-footer" class="site-footer" style="display: none;">
     資料來源：籤詩網（<a href="http://www.chance.org.tw/" target="_blank" rel="noopener noreferrer">http://www.chance.org.tw/</a>）
 </footer>
 
@@ -587,6 +587,8 @@
             const el = document.getElementById(id);
             if (el) el.style.display = (id === viewId) ? 'block' : 'none';
         });
+        const footer = document.getElementById('site-footer');
+        if (footer) footer.style.display = (viewId === 'view-detail') ? 'block' : 'none';
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
