@@ -4,17 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>合森福德正神 數位籤筒</title>
-	
-	<!-- Google tag (gtag.js) -->
+
+    <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-0F7HK2HHXY"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
 
-      gtag('config', 'G-XXXXXXXXXX');
+      gtag('config', 'G-0F7HK2HHXY');
     </script>
-	
+
     <style>
         :root {
             --bg-color: #f7f4ee;
@@ -23,72 +23,66 @@
             --cinnabar-red: #9e2a2b;
             --border-color: #d1c7b7;
         }
-		/* 宣告內文字體 */
-		@font-face {
-			font-family: 'MyBodyFont';
-			src: url('BodyFont.woff2') format('truetype'); 
-			font-display: swap; /* 👈 新增這行：載入慢時先用預設字體墊檔 */
-		}
+        /* 宣告內文字體 */
+        @font-face {
+            font-family: 'MyBodyFont';
+            src: url('BodyFont.woff2') format('woff2'), url('BodyFont.woff2') format('truetype');
+            font-display: swap;
+        }
 
-		/* 宣告標題字體 */
-		@font-face {
-			font-family: 'MyTitleFont';
-			src: url('TitleFont.woff2') format('truetype'); 
-			font-display: swap; /* 👈 新增這行：載入慢時先用預設字體墊檔 */
-		}
-		
+        /* 宣告標題字體 */
+        @font-face {
+            font-family: 'MyTitleFont';
+            src: url('TitleFont.woff2') format('woff2'), url('TitleFont.woff2') format('truetype');
+            font-display: swap;
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            /* 把 MyBodyFont 放第一個，如果使用者的裝置讀不到，才會往後找備用字體 */
-			font-family: 'MyBodyFont', "Noto Serif TC", "Songti TC", serif;
-			-webkit-tap-highlight-color: transparent;
+            font-family: 'MyBodyFont', "Noto Serif TC", "Songti TC", serif;
+            -webkit-tap-highlight-color: transparent;
         }
-		
-		/* 👇 新增這一個區塊，把所有「標題類」的元件指定為標題字體 */
-		.title, 
-		.temple-title, 
-		.draw-result-number, 
-		#detail-id {
-			font-family: 'MyTitleFont', "Noto Serif TC", "Songti TC", serif;
-		}
+
+        .title,
+        .temple-title,
+        .draw-result-number,
+        #detail-id {
+            font-family: 'MyTitleFont', "Noto Serif TC", "Songti TC", serif;
+        }
 
         body {
             background-color: var(--bg-color);
             color: var(--ink-black);
             min-height: 100vh;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
             padding: 16px;
         }
 
         .container {
-			width: 100%;
-			max-width: 480px;
-			min-height: 580px;
-			
-			/* 👇 主要改這裡：把單色背景換成你的和紙圖片 */
-			background-image: url('bg.jpg');
-			background-size: cover; 
-			background-position: center;
-			/* 為了避免和紙紋理太深影響閱讀，可以疊一層極淡的半透明白色作為緩衝（可選） */
-			background-color: rgba(255, 253, 249, 0.6); 
-			background-blend-mode: overlay; /* 讓顏色跟和紙紋理融合 */
-
-			border: none; /* 把原本的邊框線條拿掉，讓紙張邊緣更自然 */
-			border-radius: 0px; /* 拿掉圓角，恢復傳統紙張的直角 */
-			/* 👇 第一層陰影深且緊貼邊緣(模擬厚度)，第二層陰影範圍小且稍微往下(模擬微小落影) */
-			box-shadow: 0 0 2px rgba(0, 0, 0, 0.3), 0 5px 12px rgba(0, 0, 0, 0.1);
-			padding: 28px 20px;
-			display: flex;
-			flex-direction: column;
-			justify-content: center;
-			align-items: center;
-			text-align: center;
-			position: relative;
-		}
+            width: 100%;
+            max-width: 480px;
+            min-height: 580px;
+            background-image: url('bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-color: rgba(255, 253, 249, 0.6);
+            background-blend-mode: overlay;
+            border: none;
+            border-radius: 0px;
+            box-shadow: 0 0 2px rgba(0, 0, 0, 0.3), 0 5px 12px rgba(0, 0, 0, 0.1);
+            padding: 28px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
 
         /* 開場畫面 */
         #view-intro {
@@ -133,17 +127,14 @@
             gap: 16px;
         }
 
-        /* =======================================
-           按鈕樣式一：普通文字按鈕 (給返回、再抽一次使用) 
-           ======================================= */
         .btn {
             width: 100%;
             padding: 16px;
             font-size: 18px;
             letter-spacing: 2px;
             background-color: transparent;
-            color: var(--ink-black); /* 恢復文字顏色 */
-            border: 1.5px solid var(--ink-black); /* 恢復邊框 */
+            color: var(--ink-black);
+            border: 1.5px solid var(--ink-black);
             border-radius: 6px;
             cursor: pointer;
             transition: all 0.25s ease;
@@ -154,38 +145,29 @@
             border-color: var(--cinnabar-red);
             transform: scale(0.95);
         }
-        .btn-sub {
-            border-color: #888;
-            color: #666;
-        }
 
-        /* =======================================
-           按鈕樣式二：專屬圖片按鈕 (給首頁自己畫的圖使用) 
-           ======================================= */
+        /* 專屬圖片按鈕 */
         .btn-img {
-            height: 70px; /* 依照你畫的圖片比例稍微調整 */
+            height: 70px;
             padding: 0;
             border: none;
             background-color: transparent;
-            color: transparent !important; /* 隱藏原本文字 */
+            color: transparent !important;
             background-size: contain;
             background-position: center;
             background-repeat: no-repeat;
         }
         .btn-img:active {
-            background-color: transparent; /* 取消下壓底色，因為圖本身有畫朱紅印章了 */
+            background-color: transparent;
             border: none;
         }
 
-       /* 專屬圖片按鈕設定 */
         .btn-draw { background-image: url('btn-draw-normal.png'); }
         .btn-search { background-image: url('btn-search-normal.png'); }
-		
-        /* 再抽一次 ＆ 回首頁 ＆ 查看籤詩 */
         .btn-draw-again { background-image: url('btn-again-normal.png'); }
         .btn-home { background-image: url('btn-home-normal.png'); }
         .btn-view { background-image: url('btn-view-normal.png'); }
-		
+
         /* 籤筒定格動畫區塊 */
         .shaking-box {
             margin: 20px 0;
@@ -194,20 +176,16 @@
         }
         .cylinder-anim {
             width: 120px;
-            height: 160px; /* 如果圖片比較長，這個高度可以適度調大 */
+            height: 160px;
             background-image: url('cylinder.png');
             background-size: contain;
             background-position: center bottom;
             background-repeat: no-repeat;
-            
-            /* 讓搖晃的支點在「底部正中央」 */
             transform-origin: center bottom;
         }
-        /* 加上 .active 才會開始搖晃與切換圖片 */
         .cylinder-anim.active {
             animation: stop-motion-shake 0.8s step-end infinite;
         }
-        /* 定格動畫：轉到對應角度時，直接換圖 */
         @keyframes stop-motion-shake {
             0%   { transform: rotate(0deg);   background-image: url('cylinder.png'); }
             25%  { transform: rotate(30deg);  background-image: url('cylinder-ver2.png'); }
@@ -225,17 +203,40 @@
             margin: 16px 0;
         }
 
-		/* 籤詩內文展示 */
-		.poem-box {
-            margin: 18px 0;
-            padding: 22px 16px; /* 稍微增加一點上下空間，避免內框太貼近文字 */
+        /* 吉凶與干支印章標籤 */
+        .meta-badges {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 6px 0 14px;
+            flex-wrap: wrap;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 12px;
+            font-size: 15px;
+            letter-spacing: 2px;
+            border: 1.5px solid var(--cinnabar-red);
+            color: var(--cinnabar-red);
+            background: rgba(158, 42, 43, 0.06);
+            border-radius: 0px;
+            font-weight: bold;
+        }
+        .badge-ganzhi {
+            border-color: #6b5842;
+            color: #4a3b2c;
+            background: rgba(107, 88, 66, 0.06);
+        }
+
+        /* 籤詩內文展示 */
+        .poem-box {
+            margin: 12px 0;
+            padding: 22px 16px;
             background: rgba(158, 42, 43, 0.02);
             border-radius: 0px;
-            
-            /* 👇 利用邊框與輪廓線製造「文武框 (外粗內細)」效果 */
-            border: 2px solid var(--cinnabar-red); /* 外層：3px 粗線 */
-            outline: 1px solid var(--cinnabar-red); /* 內層：1px 細線 */
-            outline-offset: -5px; /* 負數代表往內縮，製造出線條之間的空白間距 */
+            border: 2px solid var(--cinnabar-red);
+            outline: 1px solid var(--cinnabar-red);
+            outline-offset: -5px;
         }
         .poem-text {
             font-size: 24px;
@@ -245,12 +246,122 @@
             color: var(--ink-black);
             font-weight: 500;
         }
+        .poem-note {
+            margin-top: 8px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #777;
+            white-space: pre-line;
+            text-align: center;
+        }
+
+        /* 白話大意與聖意（透明底，保留左邊朱紅線） */
+        .info-card {
+            margin-top: 16px;
+            padding: 4px 4px 4px 14px;
+            background: transparent;
+            border-left: 3px solid var(--cinnabar-red);
+            border-radius: 0px;
+            text-align: left;
+        }
+        .info-label {
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--cinnabar-red);
+            letter-spacing: 2px;
+            margin-bottom: 6px;
+        }
         .desc-text {
-            margin-top: 14px;
-            font-size: 18px;
-            line-height: 1.7;
-            color: #444;
+            font-size: 16px;
+            line-height: 1.75;
+            color: #333;
             text-align: justify;
+            white-space: pre-line;
+        }
+
+        /* 摺疊區樣式（和紙貼條標題 + 透明展開內文） */
+        .accordion-group {
+            margin-top: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            text-align: left;
+        }
+        details.fortune-fold {
+            border: none;
+            border-radius: 0px;
+            background: transparent;
+            overflow: visible;
+        }
+        details.fortune-fold summary {
+            position: relative;
+            z-index: 1;
+            padding: 14px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--ink-black);
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: transparent;
+            transition: transform 0.15s ease;
+        }
+        details.fortune-fold summary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background-image: url('texture_05.png');
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+            background-position: center;
+            filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.16));
+            pointer-events: none;
+        }
+        details.fortune-fold summary:active {
+            transform: translateY(1px);
+        }
+        details.fortune-fold summary::-webkit-details-marker {
+            display: none;
+        }
+        details.fortune-fold summary::after {
+            content: '＋';
+            color: var(--cinnabar-red);
+            font-size: 18px;
+            flex-shrink: 0;
+            margin-left: 8px;
+        }
+        details.fortune-fold[open] summary::after {
+            content: '－';
+        }
+        details.fortune-fold[open] summary {
+            border-bottom: none;
+            color: var(--cinnabar-red);
+        }
+        .fold-body {
+            padding: 12px 10px 6px;
+            font-size: 15px;
+            line-height: 1.8;
+            color: #3a3a3a;
+            text-align: justify;
+            white-space: pre-line;
+            background: transparent;
+        }
+        .sub-section {
+            margin-bottom: 12px;
+        }
+        .sub-section:last-child {
+            margin-bottom: 0;
+        }
+        .sub-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--cinnabar-red);
+            letter-spacing: 1px;
+            margin-bottom: 4px;
         }
 
         /* 搜尋輸入框與清單 */
@@ -288,10 +399,19 @@
             border-color: var(--cinnabar-red);
             background: rgba(158, 42, 43, 0.03);
         }
+        .search-item-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+        }
         .search-item-id {
             color: var(--cinnabar-red);
             font-weight: bold;
-            margin-bottom: 4px;
+        }
+        .search-item-meta {
+            font-size: 13px;
+            color: #777;
         }
         .search-item-snippet {
             font-size: 15px;
@@ -299,6 +419,26 @@
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+        }
+
+        /* 頁尾資料來源（位於和紙外框下方） */
+        .site-footer {
+            width: 100%;
+            max-width: 480px;
+            margin-top: 14px;
+            font-size: 13px;
+            color: #666;
+            text-align: center;
+            letter-spacing: 1px;
+            line-height: 1.6;
+        }
+        .site-footer a {
+            color: var(--cinnabar-red);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        .site-footer a:hover {
+            opacity: 0.8;
         }
     </style>
 </head>
@@ -323,7 +463,6 @@
             實體擲筊得<strong>一聖筊</strong>允諾後，再行求籤。
         </div>
         <div class="btn-group">
-            <!-- 這裡加上 btn-img 讓它套用你的圖片設定 -->
             <button class="btn btn-img btn-draw" onclick="startDraw()">求 籤</button>
             <button class="btn btn-img btn-search" onclick="openSearch()">查看籤詩</button>
         </div>
@@ -332,7 +471,6 @@
     <!-- 2. 抽籤動畫中 -->
     <div id="view-drawing" style="display: none; width: 100%;">
         <div class="shaking-box">
-            <!-- 👇 改成用 div 來裝載動畫，不再使用原本的 img -->
             <div id="cylinder-anim" class="cylinder-anim"></div>
         </div>
         <div class="title">誠心搖籤中…</div>
@@ -348,39 +486,74 @@
             若未得三聖筊，請點選「再抽一次」。
         </div>
         <div class="btn-group">
-            <!-- 這裡恢復成普通的文字按鈕，字就不會隱形了 -->
             <button class="btn btn-img btn-view" onclick="confirmCurrentPoem()">查看籤詩</button>
             <button class="btn btn-img btn-draw-again" onclick="startDraw()">再抽一次</button>
         </div>
     </div>
 
-	<!-- 4. 籤詩詳情頁 -->
+    <!-- 4. 籤詩詳情頁 -->
     <div id="view-detail" style="display: none; width: 100%;">
-        <div id="detail-id" class="title" style="margin-bottom: 4px;">第 一 籤</div>
+        <div id="detail-id" class="title" style="margin-bottom: 4px;">第 1 籤</div>
+        <div id="detail-badges" class="meta-badges"></div>
+
         <div class="poem-box">
             <div id="detail-poem" class="poem-text"></div>
         </div>
-        <div id="detail-desc" class="desc-text"></div>
+        <div id="detail-poem-note" class="poem-note" style="display: none;"></div>
+
+        <!-- 白話大意（直接顯示） -->
+        <div id="box-desc" class="info-card" style="display: none;">
+            <div class="info-label">白話大意</div>
+            <div id="detail-desc" class="desc-text"></div>
+        </div>
+
+        <!-- 聖意（直接顯示） -->
+        <div id="box-shengyi" class="info-card" style="display: none;">
+            <div class="info-label">聖意</div>
+            <div id="detail-shengyi" class="desc-text"></div>
+        </div>
+
+        <!-- 摺疊進階內容（有資料才顯示） -->
+        <div class="accordion-group">
+            <details id="fold-stories" class="fortune-fold" style="display: none;">
+                <summary>典故故事</summary>
+                <div id="detail-stories" class="fold-body"></div>
+            </details>
+
+            <details id="fold-classics" class="fortune-fold" style="display: none;">
+                <summary>古籍解籤（解曰・釋義・東坡解・碧仙註）</summary>
+                <div id="detail-classics" class="fold-body"></div>
+            </details>
+
+            <details id="fold-zhanyan" class="fortune-fold" style="display: none;">
+                <summary>歷史占驗</summary>
+                <div id="detail-zhanyan" class="fold-body"></div>
+            </details>
+        </div>
+
         <div class="btn-group" style="margin-top: 24px;">
-            <!-- 👇 加上 btn-img 與 btn-home，並把文字統一改成返回 -->
             <button class="btn btn-img btn-home" onclick="goHome()">返回</button>
         </div>
-		<!-- 👇 新增這段警語/提醒，它會顯示在返回圖片的正下方 -->
         <div style="margin-top: 16px; font-size: 14px; color: #7d1616; letter-spacing: 1.5px; text-align: center; line-height: 1.6;">
-			籤詩旨在提點，事在人為，<br>心存善念自能趨吉避凶。
-		</div>
+            籤詩旨在提點，事在人為，<br>心存善念自能趨吉避凶。
+        </div>
     </div>
 
     <!-- 5. 搜尋 / 查籤頁 -->
     <div id="view-search" style="display: none; width: 100%;">
         <div class="title">查詢籤詩</div>
-        <input type="text" id="search-input" class="search-input" placeholder="輸入籤號 (如: 15) 或 詩句關鍵字" oninput="handleSearch()">
+        <input type="text" id="search-input" class="search-input" placeholder="輸入籤號 (如: 15)、吉凶、干支或關鍵字" oninput="handleSearch()">
         <div id="search-results" class="search-list"></div>
         <div class="btn-group" style="margin-top: 16px;">
-            <!-- 👇 一樣加上 btn-img 與 btn-home -->
             <button class="btn btn-img btn-home" onclick="goHome()">返回</button>
         </div>
-	</div>
+    </div>
+
+</div>
+
+<footer class="site-footer">
+    資料來源：籤詩網（<a href="http://www.chance.org.tw/" target="_blank" rel="noopener noreferrer">http://www.chance.org.tw/</a>）
+</footer>
 
 <!-- 籤詩資料庫 (已包含頭籤至 100 籤) -->
 <script src="fortunes.js"></script>
@@ -388,7 +561,15 @@
 <script>
     let currentDrawnId = null;
 
-    // 開場自動淡出切換
+    function escapeHtml(str) {
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
         setTimeout(() => {
             const intro = document.getElementById('view-intro');
@@ -406,25 +587,20 @@
             const el = document.getElementById(id);
             if (el) el.style.display = (id === viewId) ? 'block' : 'none';
         });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function goHome() {
         showView('view-home');
     }
 
-    // 開始抽籤
     function startDraw() {
         showView('view-drawing');
-        
-        // 抓取籤筒，並加上 active 讓它開始跑定格動畫
         const cylinderAnim = document.getElementById('cylinder-anim');
         cylinderAnim.classList.add('active');
 
-        // 等待 5 秒鐘的期待感
         setTimeout(() => {
-            // 時間到！移除 active 讓籤筒立正站好，並變回原圖
             cylinderAnim.classList.remove('active');
-
             const randomIndex = Math.floor(Math.random() * fortunesData.length);
             const drawn = fortunesData[randomIndex];
             currentDrawnId = drawn.id;
@@ -432,26 +608,98 @@
             const displayTitle = drawn.id === '頭籤' ? '頭 籤' : `第 ${drawn.id} 籤`;
             document.getElementById('result-num-display').innerText = displayTitle;
             showView('view-result');
-        }, 5000); // 👈 搖晃時間改為 5000 毫秒 (5秒)
+        }, 5000);
     }
 
-    // 確認看抽到的籤
     function confirmCurrentPoem() {
         showPoemDetail(currentDrawnId);
     }
 
-    // 顯示籤詩內容
     function showPoemDetail(id) {
         const item = fortunesData.find(f => f.id.toString() === id.toString());
         if (!item) return;
 
         document.getElementById('detail-id').innerText = item.id === '頭籤' ? '頭 籤' : `第 ${item.id} 籤`;
-        document.getElementById('detail-poem').innerText = item.poem;
-        document.getElementById('detail-desc').innerText = item.desc;
+
+        // 吉凶・干支標籤
+        const badges = [];
+        if (item.level) badges.push(`<span class="badge">${escapeHtml(item.level)}</span>`);
+        if (item.ganzhi) badges.push(`<span class="badge badge-ganzhi">${escapeHtml(item.ganzhi)}</span>`);
+        document.getElementById('detail-badges').innerHTML = badges.join('');
+
+        // 籤詩原文與難字／異文註
+        document.getElementById('detail-poem').innerText = item.poem || '';
+        const noteEl = document.getElementById('detail-poem-note');
+        if (item.poem_note) {
+            noteEl.innerText = item.poem_note;
+            noteEl.style.display = 'block';
+        } else {
+            noteEl.style.display = 'none';
+        }
+
+        // 白話大意
+        const boxDesc = document.getElementById('box-desc');
+        if (item.desc) {
+            document.getElementById('detail-desc').innerText = item.desc;
+            boxDesc.style.display = 'block';
+        } else {
+            boxDesc.style.display = 'none';
+        }
+
+        // 聖意
+        const boxSy = document.getElementById('box-shengyi');
+        if (item.shengyi) {
+            document.getElementById('detail-shengyi').innerText = item.shengyi;
+            boxSy.style.display = 'block';
+        } else {
+            boxSy.style.display = 'none';
+        }
+
+        // 摺疊一：典故故事
+        const foldStories = document.getElementById('fold-stories');
+        foldStories.open = false;
+        if (Array.isArray(item.stories) && item.stories.length > 0) {
+            const html = item.stories.map((st, idx) => {
+                const prefix = item.stories.length > 1 ? `(${['一','二','三','四','五'][idx] || idx + 1}) ` : '';
+                return `<div class="sub-section"><div class="sub-title">${prefix}${escapeHtml(st.title)}</div><div>${escapeHtml(st.content)}</div></div>`;
+            }).join('');
+            document.getElementById('detail-stories').innerHTML = html;
+            foldStories.style.display = 'block';
+        } else {
+            foldStories.style.display = 'none';
+        }
+
+        // 摺疊二：古籍解籤
+        const foldClassics = document.getElementById('fold-classics');
+        foldClassics.open = false;
+        const classicPairs = [
+            ['解曰', item.jieyue],
+            ['釋義', item.shiyi],
+            ['東坡解', item.dongpo],
+            ['碧仙註', item.bixian]
+        ].filter(([, val]) => Boolean(val));
+        if (classicPairs.length > 0) {
+            document.getElementById('detail-classics').innerHTML = classicPairs
+                .map(([label, val]) => `<div class="sub-section"><div class="sub-title">${label}</div><div>${escapeHtml(val)}</div></div>`)
+                .join('');
+            foldClassics.style.display = 'block';
+        } else {
+            foldClassics.style.display = 'none';
+        }
+
+        // 摺疊三：歷史占驗
+        const foldZy = document.getElementById('fold-zhanyan');
+        foldZy.open = false;
+        if (item.zhanyan) {
+            document.getElementById('detail-zhanyan').innerText = item.zhanyan;
+            foldZy.style.display = 'block';
+        } else {
+            foldZy.style.display = 'none';
+        }
+
         showView('view-detail');
     }
 
-    // 搜尋功能
     function openSearch() {
         showView('view-search');
         document.getElementById('search-input').value = '';
@@ -464,10 +712,14 @@
             renderSearchResults(fortunesData);
             return;
         }
-        const filtered = fortunesData.filter(item => 
+        const filtered = fortunesData.filter(item =>
             item.id.toString() === query ||
-            item.poem.includes(query) ||
-            item.desc.includes(query)
+            (item.level && item.level.includes(query)) ||
+            (item.ganzhi && item.ganzhi.includes(query)) ||
+            (item.poem && item.poem.includes(query)) ||
+            (item.desc && item.desc.includes(query)) ||
+            (item.shengyi && item.shengyi.includes(query)) ||
+            (Array.isArray(item.stories) && item.stories.some(s => s.title.includes(query)))
         );
         renderSearchResults(filtered);
     }
@@ -480,11 +732,15 @@
         }
         container.innerHTML = list.map(item => {
             const title = item.id === '頭籤' ? '頭 籤' : `第 ${item.id} 籤`;
-            const firstLine = item.poem.split('\n')[0];
+            const meta = [item.level, item.ganzhi].filter(Boolean).join('・');
+            const firstLine = (item.poem || '').split('\n')[0];
             return `
-                <div class="search-item" onclick="showPoemDetail('${item.id}')">
-                    <div class="search-item-id">${title}</div>
-                    <div class="search-item-snippet">${firstLine}…</div>
+                <div class="search-item" onclick="showPoemDetail('${escapeHtml(item.id)}')">
+                    <div class="search-item-head">
+                        <span class="search-item-id">${title}</span>
+                        <span class="search-item-meta">${escapeHtml(meta)}</span>
+                    </div>
+                    <div class="search-item-snippet">${escapeHtml(firstLine)}…</div>
                 </div>
             `;
         }).join('');
